@@ -1,0 +1,13 @@
+name: docs
+on:
+  push:
+    paths: ["docs/**", "tools/**", ".github/workflows/docs.yml"]
+  pull_request:
+    paths: ["docs/**", "tools/**", ".github/workflows/docs.yml"]
+jobs:
+  bom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: BOM.md matches bom.csv
+        run: python3 tools/make_bom.py && git diff --exit-code docs/BOM.md

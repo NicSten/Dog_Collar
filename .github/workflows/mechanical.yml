@@ -1,0 +1,18 @@
+name: mechanical
+on:
+  push:
+    paths: ["mechanical/**", ".github/workflows/mechanical.yml"]
+  pull_request:
+    paths: ["mechanical/**", ".github/workflows/mechanical.yml"]
+jobs:
+  stl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq openscad xvfb
+      - name: Export STLs (fails if any model assert fails)
+        run: xvfb-run -a bash mechanical/tools/build.sh mechanical/out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: collar-stl
+          path: mechanical/out/

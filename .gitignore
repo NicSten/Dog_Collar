@@ -1,0 +1,6 @@
+mechanical/out/
+firmware/**/.pio/
+watch-app/**/bin/
+*.prg
+.DS_Store
+__pycache__/
