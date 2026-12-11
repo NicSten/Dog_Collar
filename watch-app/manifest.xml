@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application
+        id="821a4e42a3254b5b85f11d983cf67e90"
+        type="watch-app"
+        name="@Strings.AppName"
+        entry="DogCollarApp"
+        launcherIcon="@Drawables.LauncherIcon"
+        minSdkVersion="5.1.0">
+        <iq:products>
+            <!-- Verify this product ID with the installed Garmin SDK. -->
+            <iq:product id="instinct3solar45mm"/>
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="BluetoothLowEnergy"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>
