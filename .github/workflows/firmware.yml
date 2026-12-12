@@ -24,6 +24,10 @@ jobs:
       - run: |
           arduino-cli core update-index --additional-urls https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
           arduino-cli core install Seeeduino:nrf52@1.1.8 --additional-urls https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install adafruit-nrfutil==0.5.3.post16
       - run: arduino-cli compile --fqbn Seeeduino:nrf52:xiaonRF52840 --build-property "compiler.cpp.extra_flags=-DBENCH_LOG=${{ matrix.bench }}" --output-dir build firmware/phase1
       - uses: actions/upload-artifact@v4
         with:
