@@ -5,6 +5,7 @@ Bench prototype for the plain Seeed XIAO nRF52840. Uses the Seeed non-mbed Bluef
 ## Build
 
 ```sh
+python -m pip install adafruit-nrfutil==0.5.3.post16
 URL=https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
 arduino-cli core update-index --additional-urls "$URL"
 arduino-cli core install Seeeduino:nrf52@1.1.8 --additional-urls "$URL"
